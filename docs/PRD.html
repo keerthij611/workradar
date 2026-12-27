@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>WorkRadar PRD</title>
+<style>
+@page { size: A4; margin: 13mm 14mm; }
+body { font: 9.4pt/1.42 "Segoe UI", sans-serif; color: #101828; margin: 0; }
+h1 { font-size: 19pt; margin: 0 0 2px; color: #14532d; }
+h2 { font-size: 11pt; margin: 11px 0 4px; color: #14532d; border-bottom: 1px solid #cbd5d1; padding-bottom: 2px; }
+p { margin: 3px 0; } ul { margin: 3px 0; padding-left: 16px; }
+table { width: 100%; border-collapse: collapse; margin: 3px 0; }
+th, td { border: 1px solid #cbd5d1; padding: 3px 6px; text-align: left; vertical-align: top; }
+th { background: #eef4f1; }
+.sub { color: #475467; } .break { break-before: page; }
+</style></head><body>
+<h1>WorkRadar: the manager's morning decision queue</h1>
+<p class="sub">Product Requirements Document · Version 1 · 28 December 2026 · Web app (MVP on demo data)</p>
+
+<h2>1. Problem statement</h2>
+<p>An engineering manager starts the day in Slack, Jira, GitHub and Email. Each tool shows activity, but none says <b>what the manager personally has to decide</b>. An unowned customer problem or a teammate stuck behind someone on leave can sit unnoticed for hours.</p>
+<p><b>Our answer:</b> a short queue of decisions that only the manager can make, in an explained order, cleared one by one. The full picture (top work, what happened, what is urgent, who is blocked) sits around it.</p>
+
+<h2>2. Target users</h2>
+<p><b>Primary:</b> managers of one software team of 5–10 people who use at least three of these tools. <b>Secondary:</b> a team lead covering for the manager.</p>
+
+<h2>3. User personas <span class="sub">(assumed, not based on interviews)</span></h2>
+<table><tr><th style="width:24%">Persona</th><th>Situation</th><th>Needs</th></tr>
+<tr><td><b>Ananya</b>, engineering manager, 6 reports</td><td>Food delivery app. A release must ship before New Year's Eve. In meetings most of the day.</td><td>Know in minutes what is waiting on her.</td></tr>
+<tr><td><b>Sameer</b>, team lead covering leave</td><td>Takes over with little context.</td><td>See who is stuck, on whom, and why.</td></tr>
+<tr><td><b>Lina</b>, newly promoted manager</td><td>Unsure what to do first.</td><td>An order that explains itself.</td></tr></table>
+
+<h2>4. User journey (a Monday morning)</h2>
+<table><tr><th>Step</th><th>Manager does</th><th>WorkRadar shows</th></tr>
+<tr><td>1. Open</td><td>Looks for danger</td><td>A headline and a short daily summary</td></tr>
+<tr><td>2. Decide</td><td>Takes the first decision</td><td>The item, why it is first, and the suggested action</td></tr>
+<tr><td>3. Act</td><td>Assigns, marks done or snoozes</td><td>What changed (who is now unblocked), with Undo</td></tr>
+<tr><td>4. Check</td><td>Looks across the team</td><td>Who is waiting on whom, what happened since Friday</td></tr>
+<tr><td>5. Finish</td><td>Clears the queue</td><td>"All clear" and a record of decisions taken</td></tr></table>
+
+<h2>5. Key pain points</h2>
+<table><tr><th style="width:45%">Pain point</th><th>How WorkRadar answers it</th></tr>
+<tr><td>Four tools and no shared order</td><td>One priority feed across all four</td></tr>
+<tr><td>Activity is shown, but not what needs the manager</td><td>The decision queue</td></tr>
+<tr><td>Blockers are found late, and their cause is hidden</td><td>"Waiting on" chains: who waits for whom</td></tr>
+<tr><td>Scores and AI rankings are hard to trust</td><td>Plain ordering rules, with the reason on every item</td></tr>
+<tr><td>Hard to remember what was decided</td><td>Activity list with Undo</td></tr></table>
+
+<h2 class="break">6. Success metrics</h2>
+<p><b>North star: time from opening the app to clearing the first decision. Target: under 60 seconds.</b></p>
+<table><tr><th>Metric</th><th>Target (hypothesis)</th><th>How to measure</th></tr>
+<tr><td>Time to name the top three risks</td><td>Under 2 minutes</td><td>Timed task with 5 managers</td></tr>
+<tr><td>Decisions cleared the same day</td><td>80%</td><td>Action records</td></tr>
+<tr><td>Every item shows why it is ordered there</td><td>100%</td><td>Automatic test</td></tr>
+<tr><td>AI summary lines that cite real items</td><td>100%, otherwise backup</td><td>Code check on every answer</td></tr></table>
+<p class="sub">No baseline exists yet. These targets must be tested with real users.</p>
+
+<h2>7. MVP scope</h2>
+<p><b>In:</b> dashboard with decision queue, AI daily summary with backup, priority feed with filters, search, item detail page, activity list; Assign, Mark done, Snooze and Undo; empty and error states; laptop and phone layouts.</p>
+<p><b>Out:</b> live Slack, Jira, GitHub or Email connections; sending messages; several teams; notifications; named user accounts.</p>
+
+<h2>8. Features</h2>
+<table><tr><th>Must-have (in the MVP)</th><th>Nice-to-have (later)</th></tr>
+<tr><td>Decision queue with a suggested action</td><td>Manager can change the ordering rules</td></tr>
+<tr><td>Priority feed with reasons and filters</td><td>Live Jira and GitHub connections first, then Slack and Email</td></tr>
+<tr><td>Who is waiting on whom</td><td>A nudge message the manager can send</td></tr>
+<tr><td>AI summary, checked, with a backup</td><td>Weekly view of repeated blockers</td></tr>
+<tr><td>Assign, Mark done, Snooze, Undo</td><td>Calendar and leave connection</td></tr>
+<tr><td>Search and item detail page</td><td>Sign-in and shared team view</td></tr></table>
+
+<h2>9. Ordering rules</h2>
+<p>Items are compared in this order; no hidden score: (1) customers are affected now, (2) it holds the release, (3) more people are waiting on it, (4) it is due sooner, (5) it has waited longer. Fixed rules give the same order every time. <b>AI writes only the summary</b>: it never orders items and never acts.</p>
+
+<h2>10. Assumptions, dependencies and risks</h2>
+<ul>
+<li><b>No interviews or survey were run.</b> Personas, pain points and targets are assumptions from desk reasoning.</li>
+<li>All people, tickets and messages are invented demo data with a fixed "now": Monday 28 December 2026, 9:30 am.</li>
+<li>Real tools hold the facts needed (owner, due date, blocked-by link). Often they do not; this is the largest product risk.</li>
+<li>The AI service (Google Gemini) may be slow or unavailable; the app must stay fully usable without it.</li>
+<li>In this version the opening AI summary was written ahead of time and is labelled so; live generation needs an AI key that is not set.</li>
+<li>Changes are private to each visitor (saved in Supabase, or in the browser if it is not set up).</li>
+</ul>
+</body></html>

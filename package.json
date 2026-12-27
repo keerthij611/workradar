@@ -1,0 +1,33 @@
+{
+  "name": "workradar",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node --experimental-websocket node_modules/next/dist/bin/next dev",
+    "build": "node --experimental-websocket node_modules/next/dist/bin/next build",
+    "start": "node --experimental-websocket node_modules/next/dist/bin/next start",
+    "lint": "eslint",
+    "test": "node --import tsx --test tests/rules.test.ts",
+    "test:browser": "node tests/browser.mjs",
+    "tour": "node scripts/tour.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}

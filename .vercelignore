@@ -1,0 +1,5 @@
+.env.local
+*.zip
+docs
+.next
+node_modules
