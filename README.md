@@ -4,6 +4,8 @@ A manager's morning decision queue across Slack, Jira, GitHub and Email. Demo da
 
 **Live app:** https://workradar-xi.vercel.app
 
+**Design:** https://claude.ai/artifact/QsdXNSki1FSroGfWmGueRg
+
 ## Run it
 Needs Node 20.16 or later (22 recommended).
 
