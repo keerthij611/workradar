@@ -7,6 +7,6 @@
 | 3 | Working MVP | https://workradar-xi.vercel.app |
 | 4 | AI workflow (2 pages) | [docs/WorkRadar AI Workflow.pdf](<docs/WorkRadar AI Workflow.pdf>) |
 | 5 | Source code | https://github.com/keerthij611/workradar |
-| 6 | Demo video | Submitted separately (Drive link) |
+| 6 | Demo video | https://github.com/keerthij611/workradar/releases/download/demo-v1/WorkRadar-demo.mp4 |
 
 To try the app, press **Use the demo account** on the sign-in page.
