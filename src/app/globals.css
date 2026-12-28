@@ -129,3 +129,13 @@ button[aria-pressed="true"] { background: var(--brand-soft); border-color: var(-
 .signin .check { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
 .signin .check input { min-height: 0; }
 button.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--brand); text-decoration: underline; }
+
+.group { margin-top: 20px; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.people .card { margin: 0; border-top: 4px solid var(--brand); }
+.people .person.stuck { border-top-color: var(--bad); }
+.people .person.waiting { border-top-color: #b7791f; }
+.people .person.away { border-top-color: #98a2a0; }
+.person h3 { margin: 0; }
+.person p { margin: 4px 0; }
+.person ul li { padding: 6px 0; border-top: 1px solid var(--line); }

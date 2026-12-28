@@ -13,6 +13,7 @@ import { useUser } from "./useUser";
 const NAV = [
   ["/", "Dashboard"],
   ["/feed", "Priority feed"],
+  ["/team", "Team"],
   ["/search", "Search"],
   ["/activity", "Activity"],
 ];

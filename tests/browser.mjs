@@ -53,6 +53,13 @@ for (const [size, viewport] of [["laptop", { width: 1366, height: 860 }], ["phon
     await noSideScroll();
     await shot("feed");
   });
+  await check(`${size}: team groups people by what they need`, async () => {
+    await open("/team");
+    assert.match(await text(), /Stuck: needs your help/);
+    assert.match(await text(), /Sana and Meera waiting on Joel/);
+    await noSideScroll();
+    await shot("team");
+  });
   await check(`${size}: item detail, blocked warning and snooze`, async () => {
     await open("/item/JI-102");
     await page.getByRole("button", { name: "Assign" }).click();

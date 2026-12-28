@@ -4,13 +4,14 @@ const [root, out] = process.argv.slice(2);
 const { chromium } = await import(pathToFileURL(`${root}/node_modules/playwright-core/index.mjs`));
 const css = readFileSync(`${root}/src/app/globals.css`, "utf8");
 const base = process.env.BASE_URL || "https://workradar-xi.vercel.app";
-const links = { "/signin": "SignIn", "/": "Main", "/feed": "Feed", "/item/JI-101": "Item", "/search": "Search", "/activity": "Activity" };
+const links = { "/team": "Team", "/signin": "SignIn", "/": "Main", "/feed": "Feed", "/item/JI-101": "Item", "/search": "Search", "/activity": "Activity" };
 const browser = await chromium.launch({ channel: "msedge" });
 const screens = [
   ["SignIn", "0 · Sign in", "/signin", 1280],
   ["SignInPhone", "9 · Sign in on a phone", "/signin", 390],
   ["Main", "1 · Dashboard", "/", 1280],
   ["Feed", "2 · Priority feed", "/feed", 1280],
+  ["Team", "3b · Team", "/team", 1280],
   ["Item", "3 · Item details", "/item/JI-101", 1280, async (p) => p.getByRole("button", { name: "Assign" }).click()],
   ["Search", "4 · Search", "/search", 1280, async (p) => p.getByRole("searchbox").fill("checkout")],
   ["Activity", "5 · Empty state: no decisions yet", "/activity", 1280],

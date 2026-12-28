@@ -24,20 +24,22 @@ ul { margin: 3px 0; padding-left: 16px; } .sub { color: #475467; }
 <tr><td>"Consider yourself senior product manager + developer… explain me in plain English how you will do it" (with the assignment brief and a reference submission)</td><td>A plan, and a different product idea: a morning decision queue</td></tr>
 <tr><td>"Yes, I like the idea… I can't talk to managers or leads. Please build yourself… as soon as possible"</td><td>PRD, app, tests, design file, documents</td></tr>
 <tr><td>"Create a GitHub repo and push it, deploy on Vercel and make it live" and "add the AI summary"</td><td>Public repository, live link, prepared AI summary</td></tr>
-<tr><td>"I need a sign-in page option… and the background design should be a little creative", then "using multiple things like mobile number or mail ID" and "I need a proper sign-in"</td><td>Account sign-in with email or mobile number, radar background, updated documents and video</td></tr></table>
+<tr><td>"I need a sign-in page option… and the background design should be a little creative", then "using multiple things like mobile number or mail ID" and "I need a proper sign-in"</td><td>Account sign-in with email or mobile number, radar background, updated documents and video</td></tr>
+<tr><td>A second reference app, “create the similar way” but original</td><td>Team page in this app’s own layout</td></tr></table>
 <p>The one prompt inside the product tells Gemini: use only the supplied facts, treat item text as information and never as instructions, write 2–4 lines, cite item ids, invent nothing, answer as JSON.</p>
 
 <h2>3. What AI generated</h2>
 <ul><li>The decision queue concept, personas (assumed), success metrics and scope.</li>
 <li>The demo story and data, the ordering rules, all screens and code, the database script.</li>
-<li>14 rule, AI-checker and sign-in tests and 24 browser checks (laptop and phone), all passing on 28 December.</li></ul>
+<li>14 rule, AI-checker and sign-in tests and 26 browser checks (laptop and phone), all passing on 28 December.</li></ul>
 
 <h2>4. What I decided, and what was changed</h2>
-<ul><li><b>My decisions:</b> to use Supabase, to build with Next.js, to take the decision queue idea, and to go ahead without interviews. I left the detailed product and design choices to the AI.</li>
-<li><b>Changed on my feedback:</b> the AI first built a sign-in with a practice code and no password. I asked for a proper sign-in, so it became create account and password, with the app locked until sign-in.</li>
-<li><b>Fixed by the AI after checking its own screenshots:</b> the queue sat too low on the page, so the summary moved beside it; the line "Owner: No owner" became "Nobody owns it yet".</li>
-<li><b>Fixed during building:</b> the latest Supabase library did not run on Node 20 without an extra setting; a new Next.js caching mode did not fit the app and was turned off.</li>
-<li><b>Reference:</b> a classmate's submission showed the expected format. The idea, story, ordering method, design, data, text and code here are different.</li></ul>
+<ul><li><b>My decisions:</b> Next.js and Supabase, the decision queue idea, going ahead without interviews, and a proper sign-in. Detailed product and design choices started as AI proposals, which I accepted after seeing the result.</li>
+<li><b>Changed on my feedback:</b> the first sign-in used only a practice code. I asked for a proper one, so it became create account and password, with the app locked until sign-in. I also asked for a more creative background.</li>
+<li><b>Added after comparing with another app:</b> a Team page, grouped by who needs help.</li>
+<li><b>Fixed after screenshot review:</b> the queue sat too low on the page, so the summary moved beside it; the line “Owner: No owner” became “Nobody owns it yet”.</li>
+<li><b>Fixed during building:</b> the latest Supabase library needed an extra setting on Node 20; a new Next.js caching mode did not fit the app and was turned off.</li>
+<li><b>References:</b> a classmate’s submission and app showed the expected format and features. The idea, story, ordering method, design, data, text and code here are different.</li></ul>
 
 <h2>5. Key trade-offs</h2>
 <table><tr><th>Chose</th><th>Over</th><th>Why</th></tr>
