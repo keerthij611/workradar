@@ -31,14 +31,15 @@ ul { margin: 3px 0; padding-left: 16px; } .sub { color: #475467; }
 <h2>3. What AI generated</h2>
 <ul><li>The decision queue concept, personas (assumed), success metrics and scope.</li>
 <li>The demo story and data, the ordering rules, all screens and code, the database script.</li>
-<li>14 rule, AI-checker and sign-in tests and 26 browser checks (laptop and phone), all passing on 28 December.</li></ul>
+<li>21 automated tests (rules, sign-in, AI handling, database privacy rule) and 26 browser checks (laptop and phone), all passing on 28 December.</li></ul>
 
-<h2>4. What I decided, and what was changed</h2>
-<ul><li><b>My decisions:</b> Next.js and Supabase, the decision queue idea, going ahead without interviews, and a proper sign-in. Detailed product and design choices started as AI proposals, which I accepted after seeing the result.</li>
-<li><b>Changed on my feedback:</b> the first sign-in used only a practice code. I asked for a proper one, so it became create account and password, with the app locked until sign-in. I also asked for a more creative background.</li>
-<li><b>Added after comparing with another app:</b> a Team page, grouped by who needs help.</li>
-<li><b>Fixed after screenshot review:</b> the queue sat too low on the page, so the summary moved beside it; the line “Owner: No owner” became “Nobody owns it yet”.</li>
-<li><b>Fixed during building:</b> the latest Supabase library needed an extra setting on Node 20; a new Next.js caching mode did not fit the app and was turned off.</li>
+<h2>4. My role, and what was changed</h2>
+<ul><li><b>Direction:</b> I set the brief, chose Next.js and Supabase, took the decision queue idea and chose to go ahead without interviews.</li>
+<li><b>Requirements I added after seeing versions:</b> a proper sign-in with email or mobile number and password (the first one used only a practice code), a more creative background, and a result distinct from the reference apps.</li>
+<li><b>Release:</b> I authorised the GitHub and Vercel accounts used to publish it.</li>
+<li><b>Design and build:</b> detailed product and design choices started as AI proposals, which I accepted after seeing the result.</li>
+<li><b>Fixed after screenshot review:</b> the queue sat too low on the page; the line “Owner: No owner” became “Nobody owns it yet”.</li>
+<li><b>Fixed during building:</b> the Supabase library needed an extra setting on Node 20; a new Next.js caching mode did not fit the app.</li>
 <li><b>References:</b> a classmate’s submission and app showed the expected format and features. The idea, story, ordering method, design, data, text and code here are different.</li></ul>
 
 <h2>5. Key trade-offs</h2>
@@ -53,5 +54,5 @@ ul { margin: 3px 0; padding-left: 16px; } .sub { color: #475467; }
 
 <h2>6. Limits</h2>
 <ul><li>No user research. Targets and personas are assumptions.</li>
-<li>The summary in this version is not generated live. Live Gemini and Supabase have not been tested.</li></ul>
+<li>The summary is not generated live. The AI handling was tested against a stand-in for Gemini (good answer, invented item, bad format, busy, timeout), and the database script on a local Postgres. A live Gemini model and a real Supabase project have not been tested.</li></ul>
 </body></html>

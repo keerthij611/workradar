@@ -7,7 +7,7 @@
     "build": "node --experimental-websocket node_modules/next/dist/bin/next build",
     "start": "node --experimental-websocket node_modules/next/dist/bin/next start",
     "lint": "eslint",
-    "test": "node --import tsx --test tests/rules.test.ts",
+    "test": "node --import tsx --test tests/rules.test.ts tests/ai-route.test.ts tests/database.test.ts",
     "test:browser": "node tests/browser.mjs",
     "tour": "node scripts/tour.mjs"
   },
@@ -19,6 +19,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
