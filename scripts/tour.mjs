@@ -23,8 +23,10 @@ const nav = async (name) => {
   await page.waitForTimeout(1500);
 };
 
-await page.goto(base);
-await page.locator("main h1").waitFor();
+await page.goto(base + "/signin");
+await say("0. Sign in with an email or mobile number and a password. For the tour we use the demo account.");
+await page.getByRole("button", { name: "Use the demo account" }).click();
+await page.locator(".summary").waitFor();
 await say("1. This is the Dashboard. The big line says how many decisions are waiting for you, the manager.");
 await say("2. The four boxes: top work, urgent work, blocked tasks and updates since Friday.");
 await say("3. Your first decision: customers are charged twice and nobody owns it. You can Assign, Mark done or Snooze.");

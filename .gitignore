@@ -43,3 +43,5 @@ next-env.d.ts
 *.zip
 
 .vercel
+*.mp4
+submission/

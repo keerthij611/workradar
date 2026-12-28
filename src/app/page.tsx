@@ -4,8 +4,9 @@ import Link from "next/link";
 import { Actions } from "@/components/Actions";
 import { Row, Tags } from "@/components/bits";
 import { useStore } from "@/components/store";
+import { useUser } from "@/components/useUser";
 import { SummaryCard } from "@/components/SummaryCard";
-import { MANAGER, PEOPLE } from "@/lib/data";
+import { PEOPLE } from "@/lib/data";
 import { blocked, compare, decisions, headline, openItems, ownerName, topWork, urgent, type WorkItem } from "@/lib/engine";
 
 function Chain({ root, work }: { root: WorkItem; work: WorkItem[] }) {
@@ -31,6 +32,7 @@ function Chain({ root, work }: { root: WorkItem; work: WorkItem[] }) {
 
 export default function Dashboard() {
   const { work } = useStore();
+  const user = useUser();
   const queue = decisions(work);
   const [current, ...rest] = queue;
   const stuck = blocked(work);
@@ -45,7 +47,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <p className="eyebrow">Monday 28 December · Good morning, {MANAGER}</p>
+      <p className="eyebrow">Monday 28 December · Good morning, {user?.name}</p>
       <h1>{headline(work)}</h1>
 
       <ul className="glance">

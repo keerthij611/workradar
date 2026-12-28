@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { blocked, buildWork, decisions, openItems, type Action } from "../src/lib/engine";
+import { cleanContact, hashPassword } from "../src/lib/session";
 import { backupSummary, checkSummary, PREPARED_SUMMARY, promptItems } from "../src/lib/summary";
 
 const act = (itemId: string, type: Action["type"], value: string | null = null): Action => ({ id: itemId + type, itemId, type, value, createdAt: "" });
@@ -66,4 +67,19 @@ test("the backup summary follows your actions", () => {
 test("the prepared AI summary passes the same check as a live answer", () => {
   const ids = promptItems(buildWork()).map((i) => i.id);
   assert.ok(checkSummary(JSON.stringify({ lines: PREPARED_SUMMARY }), ids));
+});
+
+test("sign-in checks the email or mobile number", () => {
+  assert.equal(cleanContact("email", " Sam@Example.com "), "sam@example.com");
+  assert.equal(cleanContact("mobile", "+91 98765-43210"), "+919876543210");
+  assert.equal(cleanContact("email", "sam@"), null);
+  assert.equal(cleanContact("mobile", "12345"), null);
+});
+
+test("passwords are hashed with a salt", async () => {
+  const hash = await hashPassword("correct horse", "a");
+  assert.match(hash, /^[0-9a-f]{64}$/);
+  assert.equal(hash, await hashPassword("correct horse", "a"));
+  assert.notEqual(hash, await hashPassword("correct horse", "b"));
+  assert.notEqual(hash, await hashPassword("wrong horse", "a"));
 });

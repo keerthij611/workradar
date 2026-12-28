@@ -6,6 +6,9 @@ A manager's morning decision queue across Slack, Jira, GitHub and Email. Demo da
 
 **Design:** https://claude.ai/artifact/QsdXNSki1FSroGfWmGueRg
 
+## Sign in
+Press **Use the demo account**, or create an account with an email or mobile number and a password. Accounts are kept in your browser only; nothing is verified or sent. This is a demonstration, not real security.
+
 ## Run it
 Needs Node 20.16 or later (22 recommended).
 

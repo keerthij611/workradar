@@ -14,6 +14,7 @@ Say it in your own words. Read it aloud twice first.
 Also say: "I did no user interviews, so my personas and targets are assumptions."
 
 ## 2:00 Live app (2 min 45 s)
+- Sign in: show Email and Mobile number, create an account, then sign out and sign in. Say: "This is a demo sign-in kept in the browser. It does not verify anyone."
 - Dashboard: read the headline, the four numbers, the summary and its item tags.
 - "Who is waiting on whom": Joel is away, so Sana and Meera are stuck.
 - Queue: give the double charge problem to Ravi. Point out the number going down and Undo.

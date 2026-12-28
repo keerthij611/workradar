@@ -28,6 +28,10 @@ for (const [size, viewport] of [["laptop", { width: 1366, height: 860 }], ["phon
   const shot = (name) => page.screenshot({ path: `${shots}/${size}-${name}.png` });
   const noSideScroll = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "page scrolls sideways");
 
+  await page.goto(base + "/signin");
+  await page.getByRole("button", { name: "Use the demo account" }).click();
+  await page.locator(".summary").waitFor();
+
   await check(`${size}: dashboard`, async () => {
     await open("/");
     await page.locator(".summary .tag").waitFor();
@@ -92,6 +96,41 @@ for (const [size, viewport] of [["laptop", { width: 1366, height: 860 }], ["phon
     for (let i = 0; i < 5; i++) await page.locator("article.decision button").filter({ hasText: /Mark|Approve/ }).click();
     assert.match(await text(), /All clear/);
     await shot("all-clear");
+  });
+  await check(`${size}: create account, sign out, wrong password, sign in (email and mobile)`, async () => {
+    await open("/");
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await page.waitForURL("**/signin");
+    await noSideScroll();
+    await shot("signin");
+    const form = page.locator("form");
+    for (const [method, label, value] of [["Email", "Email address", "sam@example.com"], ["Mobile number", "Mobile number", "+91 98765 43210"]]) {
+      const fill = async (password) => {
+        await page.getByRole("button", { name: method, exact: true }).click();
+        await page.getByLabel(label, { exact: true }).fill(value);
+        await page.getByLabel("Password", { exact: true }).fill(password);
+      };
+      await page.getByRole("button", { name: "Create an account" }).click();
+      await page.getByLabel("Your name").fill("Sam");
+      await fill("practice-pass-1");
+      await form.getByRole("button", { name: "Create account" }).click();
+      await page.getByText("Good morning, Sam").waitFor();
+      await page.getByRole("button", { name: "Sign out" }).click();
+      await page.waitForURL("**/signin");
+      await fill("not-the-password");
+      await form.getByRole("button", { name: "Sign in" }).click();
+      await page.getByText("do not match").waitFor();
+      await fill("practice-pass-1");
+      await form.getByRole("button", { name: "Sign in" }).click();
+      await page.getByText("Good morning, Sam").waitFor();
+      await page.getByRole("button", { name: "Sign out" }).click();
+      await page.waitForURL("**/signin");
+    }
+    assert.ok(!(await page.evaluate(() => JSON.stringify(localStorage))).includes("practice-pass"), "password stored in plain text");
+  });
+  await check(`${size}: pages are locked when signed out`, async () => {
+    await page.goto(base + "/feed");
+    await page.waitForURL("**/signin");
   });
   await check(`${size}: no script errors`, async () => assert.deepEqual(errors, []));
 }

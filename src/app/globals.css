@@ -88,3 +88,44 @@ dd { margin: 0; font-weight: 600; }
   .release, .filters label { margin-left: 0; }
   .owner { display: none; }
 }
+
+/* Radar backdrop */
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background-image: radial-gradient(#14532d1f 1.2px, transparent 1.2px); background-size: 26px 26px; }
+.backdrop .scope { position: absolute; width: 1100px; height: 1100px; top: -520px; right: -380px; }
+.glow { position: absolute; width: 700px; height: 700px; left: -260px; bottom: -300px; border-radius: 50%; background: radial-gradient(#f5b94233, transparent 65%); }
+.scope { border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 69px, #14532d2b 70px 71px); }
+.sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #22a06b40, transparent 70deg); animation: sweep 14s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+
+.top { background: #ffffffe8; }
+.account { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.button { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); text-decoration: none; }
+.button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+button[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+
+.signin { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.signin .card { margin: 0; padding: 32px; }
+.signin form { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.signin label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.signin input { min-height: 48px; padding: 8px 14px; border: 1px solid var(--muted); border-radius: 10px; background: var(--card); }
+.error { color: var(--bad); font-weight: 600; }
+.radar { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 32px; border-radius: 18px; color: #fff; background: radial-gradient(circle at 50% 40%, #1d6b3d, #0b2e1b 75%); }
+.radar p { margin: 0; text-align: center; font-size: 1.15rem; font-weight: 600; }
+.radar .scope { position: relative; width: min(340px, 100%); aspect-ratio: 1; border: 1px solid #ffffff55; background: repeating-radial-gradient(circle, transparent 0 41px, #ffffff38 42px 43px); }
+.radar .sweep { background: conic-gradient(from 0deg, #8ff0b980, transparent 80deg); animation-duration: 5s; }
+.blip { position: absolute; padding: 3px 10px; border-radius: 99px; background: #fff; color: #0b2e1b; font-size: 0.8rem; font-weight: 700; animation: blip 2.8s ease-in-out infinite; }
+@keyframes blip { 50% { box-shadow: 0 0 0 8px #8ff0b94d; } }
+
+@media (max-width: 760px) {
+  .signin { grid-template-columns: minmax(0, 1fr); }
+  .signin .card { order: -1; padding: 20px; }
+  .account { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep, .blip { animation: none; }
+}
+
+.signin .check { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+.signin .check input { min-height: 0; }
+button.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--brand); text-decoration: underline; }
