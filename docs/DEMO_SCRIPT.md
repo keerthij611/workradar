@@ -20,6 +20,7 @@ Also say: "I did no user interviews, so my personas and targets are assumptions.
 - Queue: give the double charge problem to Ravi. Point out the number going down and Undo.
 - Next card (delivery fee): give it to Ravi. Show that Sana and Meera now say "Waiting", not "Stuck".
 - Priority feed: try "Blocked" and the source filter.
+- Team: show who is stuck, waiting, moving or away.
 - Item details: open JI-102, press Assign, read the warning. Then show Snooze.
 - Search: type "payment", then "zebra" to show the empty state.
 - Activity: undo one step, then reset.
